@@ -31,7 +31,7 @@ const WORKING_HEADERS = {
 };
 function getUiToken() {
   try {
-    let rawToken = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3OTQ4MzI3MzMsIm5iZiI6MTc5NDgzMjczMywiZXhwIjoxODI1OTM2NzUzLCJkYXRhIjp7InVpZCI6MjU4MTEzNywidG9rZW4iOiI4MzdmMDgyZDViMGJhODBlZGZkOTZhMDU2NGVjODE5NSJ9fQ.8hy0QfQfOMCy75uDeiI7HcJVLPR9e453BkqiU7_fGJQ";
+    let rawToken = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3OTY3Njk0MjcsIm5iZiI6MTc5Njc2OTQyNywiZXhwIjoxODI3ODczNDQ3LCJkYXRhIjp7InVpZCI6MjU3OTA3MiwidG9rZW4iOiI4MzdmMDgyZDViMGJhODBlZGZkOTZhMDU2NGVjODE5NSJ9fQ.zxvHRTu_qEMbPBVjBWTe3tXzhX4OhnjvPKe2CI6zHu8";
     if (typeof global !== "undefined" && global.SCRAPER_SETTINGS && global.SCRAPER_SETTINGS.uiToken) {
       rawToken = String(global.SCRAPER_SETTINGS.uiToken).trim();
     } else if (typeof window !== "undefined" && window.SCRAPER_SETTINGS && window.SCRAPER_SETTINGS.uiToken) {
