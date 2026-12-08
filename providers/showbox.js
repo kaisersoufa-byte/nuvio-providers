@@ -228,61 +228,39 @@ function extractFebBoxShare(showboxId, mediaType, seasonNum, episodeNum, uiToken
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
       };
       const formattedCookie = uiToken.startsWith("ui=") ? uiToken : `ui=${uiToken}`;
-      
-for (let i = 0; i < fids.length; i += 3) {
-  const batch = fids.slice(i, i + 3);
-
-  const qualityResults = yield Promise.all(
-    batch.map((file) => {
-      const qualityUrl = `https://www.febbox.com/console/video_quality_list?fid=${file.fid}&share_key=${shareKey}`;
-
-      console.log(`[ShowBox] Fetching video qualities for file: ${file.file_name}`);
-
-      return fetch(qualityUrl, {
-        headers: {
-          "Cookie": formattedCookie
+      for (const file of fids) {
+        const qualityUrl = `https://www.febbox.com/console/video_quality_list?fid=${file.fid}&share_key=${shareKey}`;
+        console.log(`[ShowBox] Fetching video qualities for file: ${file.file_name}`);
+        const qualityRes = yield fetch(qualityUrl, {
+          headers: {
+            "Cookie": formattedCookie
+          }
+        }).then((res) => res.json()).catch(() => null);
+        if (!qualityRes || !qualityRes.html) {
+          console.log(`[ShowBox] Failed to fetch qualities (is your FebBox UI Token cookie expired?)`);
+          continue;
         }
-      })
-        .then((res) => res.json())
-        .catch(() => null)
-        .then((qualityRes) => ({ file, qualityRes }));
-    })
-  );
-
-  for (const result of qualityResults) {
-    const { file, qualityRes } = result;
-
-    if (!qualityRes || !qualityRes.html) {
-      console.log("[ShowBox] Failed to fetch qualities (is your FebBox UI Token cookie expired?)");
-      continue;
-    }
-
-    const $ = cheerio.load(qualityRes.html);
-
-    $("div.file_quality").each((i, el) => {
-      const $quality = $(el);
-      const streamUrl = $quality.attr("data-url");
-      const qualityLabel = $quality.attr("data-quality");
-      const sizeText = $quality.find(".size").text().trim();
-
-      if (streamUrl) {
-        const normalizedQuality = getQualityFromName(qualityLabel);
-
-        streams.push({
-          name: `ShowBox FebBox [${normalizedQuality}]`,
-          title: file.file_name,
-          url: streamUrl,
-          quality: normalizedQuality,
-          size: sizeText || file.file_size || "Unknown",
-          headers: videoHeaders,
-          provider: "showbox"
+        const $ = cheerio.load(qualityRes.html);
+        $("div.file_quality").each((i, el) => {
+          const $quality = $(el);
+          const streamUrl = $quality.attr("data-url");
+          const qualityLabel = $quality.attr("data-quality");
+          const sizeText = $quality.find(".size").text().trim();
+          if (streamUrl) {
+            const normalizedQuality = getQualityFromName(qualityLabel);
+            streams.push({
+              name: `ShowBox FebBox [${normalizedQuality}]`,
+              title: file.file_name,
+              url: streamUrl,
+              quality: normalizedQuality,
+              size: sizeText || file.file_size || "Unknown",
+              headers: videoHeaders,
+              provider: "showbox"
+            });
+            console.log(`[ShowBox] Extracted in-built FebBox stream: ${normalizedQuality} (${sizeText})`);
+          }
         });
-
-        console.log(`[ShowBox] Extracted in-built FebBox stream: ${normalizedQuality} (${sizeText})`);
       }
-    });
-  }
-}
     } catch (e) {
       console.error(`[ShowBox] In-built share extraction error: ${e.message}`);
     }
@@ -346,7 +324,7 @@ function getStreams(tmdbId, mediaType = "movie", seasonNum = null, episodeNum = 
       return [];
     }
     try {
-      const mediaInfoPromise = getTMDBDetails(tmdbId, mediaType);
+      const mediaInfo = yield getTMDBDetails(tmdbId, mediaType);
       let proxyUrl;
       if (mediaType === "tv" && seasonNum && episodeNum) {
         if (ossGroup) {
@@ -364,7 +342,7 @@ function getStreams(tmdbId, mediaType = "movie", seasonNum = null, episodeNum = 
         const response = yield fetch(proxyUrl, { headers: WORKING_HEADERS });
         if (response.ok) {
           const data = yield response.json();
-          streams = processShowBoxResponse(data, yield mediaInfoPromise, mediaType, seasonNum, episodeNum);
+          streams = processShowBoxResponse(data, mediaInfo, mediaType, seasonNum, episodeNum);
           if (data.id || data.mid) {
             showboxId = data.id || data.mid;
           } else if (data.data && (data.data.id || data.data.mid)) {
