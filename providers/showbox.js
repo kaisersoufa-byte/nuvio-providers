@@ -22,7 +22,7 @@ const cheerio = require("cheerio-without-node-native");
 const CryptoJS = require("crypto-js");
 const TMDB_API_KEY = "439c478a771f35c05022f9feabcca01c";
 const TMDB_BASE_URL = "https://api.themoviedb.org/3";
-const DEFAULT_API_BASE = "https://id-mapping-api-showbox-proxy.hf.space/api/media";
+const DEFAULT_API_BASE = "https://showbox-proxy-nine.vercel.app/api/media";
 const WORKING_HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
   "Accept": "application/json",
