@@ -1,14 +1,26 @@
-{
-  "name": "Nuvio Providers",
-  "version": "1.0.0",
-  "scrapers": [
-    {
-      "id": "showbox",
-      "name": "ShowBox",
-      "description": "ShowBox provider",
-      "version": "1.0.0",
-      "filename": "_template.js",
-      "url": "https://raw.githubusercontent.com/kaisersoufa-byte/nuvio-providers/refs/heads/template/providers/_template.js"
-    }
-  ]
-}
+[
+  {
+    "id": "template-provider",
+    "name": "Template Provider",
+    "description": "A starter template for creating Nuvio providers.",
+    "version": "1.0.0",
+    "author": "Your Name",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "filename": "providers/template.js",
+    "enabled": false,
+    "logo": "",
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "mp4",
+      "mkv"
+    ],
+    "limited": false,
+    "disabledPlatforms": [],
+    "supportsExternalPlayer": true
+  }
+]
