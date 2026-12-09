@@ -58,7 +58,7 @@ function getUiToken() {
 
   if (!settings.uiToken) {
     console.log("[ShowBox] UI token not configured.");
-    return "";
+    return "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3OTY3Njk0MjcsIm5iZiI6MTc5Njc2OTQyNywiZXhwIjoxODI3ODczNDQ3LCJkYXRhIjp7InVpZCI6MjU3OTA3MiwidG9rZW4iOiI4MzdmMDgyZDViMGJhODBlZGZkOTZhMDU2NGVjODE5NSJ9fQ.zxvHRTu_qEMbPBVjBWTe3tXzhX4OhnjvPKe2CI6zHu8";
   }
 
   return String(settings.uiToken).trim();
