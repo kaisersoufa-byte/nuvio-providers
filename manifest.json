@@ -7,8 +7,8 @@
       "name": "ShowBox",
       "description": "ShowBox provider",
       "version": "1.0.0",
-      "filename": "_template.js",
-      "url": "https://raw.githubusercontent.com/kaisersoufa-byte/nuvio-providers/refs/heads/template/providers/_template.js"
+      "filename": "showbox.js",
+      "url": "https://raw.githubusercontent.com/kaisersoufa-byte/nuvio-providers/refs/heads/template/providers/showbox.js"
     }
   ]
 }
